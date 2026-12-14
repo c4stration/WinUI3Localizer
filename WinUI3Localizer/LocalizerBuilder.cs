@@ -106,7 +106,7 @@ public class LocalizerBuilder
                 PriResourceReader? reader = this.priResourceReaderFactory.GetPriResourceReader(priFile);
 
                 LanguageDictionary? dictionary = new(languages[i]);
-                foreach (LanguageDictionary.Item item in reader.GetItems(languages[i], subTreeName))
+                foreach (LanguageDictionary.Item item in reader.GetItems(languages[i], subTreeName ?? "Resources"))
                 {
                     dictionary.AddItem(item);
                 }
